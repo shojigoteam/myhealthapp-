@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Health Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">MyHealth+</div>
+            <div class="profile-section">
+                <div class="profile-icon">👤</div>
+                <div class="profile-info">
+                    <h3>Kyle Foster</h3>
+                    <p>Last sync: Today</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Health Score -->
+        <div class="health-score">
+            <div class="score-number">85</div>
+            <div class="score-label">Overall Health Score</div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="quick-actions">
+            <button class="action-btn" onclick="showSection('care-plan')">
+                <div class="action-icon care-plan">📋</div>
+                <div class="action-label">Care Plan</div>
+            </button>
+            <button class="action-btn" onclick="showSection('medications')">
+                <div class="action-icon medications">💊</div>
+                <div class="action-label">Medications</div>
+            </button>
+            <button class="action-btn" onclick="showSection('surveys')">
+                <div class="action-icon surveys">📊</div>
+                <div class="action-label">Surveys</div>
+            </button>
+            <button class="action-btn" onclick="showSection('records')">
+                <div class="action-icon records">📁</div>
+                <div class="action-label">Records</div>
+            </button>
+        </div>
+
+        <!-- Health Sections -->
+        <div class="health-sections">
+            <!-- Medications Card -->
+            <div class="health-card" onclick="showSection('medications')">
+                <div class="card-header">
+                    <div class="card-title">
+                        <div class="card-icon" style="background: var(--primary-color);">💊</div>
+                        Medications
+                    </div>
+                    <div class="card-count">3 active</div>
+                </div>
+                <div class="card-content">
+                    Current medications and prescriptions
+                </div>
+                <div class="item-list">
+                    <div class="item">
+                        <div class="item-name">Lisinopril 10mg</div>
+                        <div class="item-detail">Once daily • Next refill: Dec 15</div>
+                    </div>
+                    <div class="item">
+                        <div class="item-name">Metformin 500mg</div>
+                        <div class="item-detail">Twice daily • 30 days remaining</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Allergies Card -->
+            <div class="health-card" onclick="showSection('allergies')">
+                <div class="card-header">
+                    <div class="card-title">
+                        <div class="card-icon" style="background: var(--danger-color);">⚠️</div>
+                        Allergies
+                    </div>
+                    <div class="card-count">2 known</div>
+                </div>
+                <div class="card-content">
+                    Known allergies and adverse reactions
+                </div>
+                <div class="item-list">
+                    <div class="item">
+                        <div class="item-name">Penicillin</div>
+                        <div class="item-detail">Severe reaction • Avoid all forms</div>
+                    </div>
+                    <div class="item">
+                        <div class="item-name">Shellfish</div>
+                        <div class="item-detail">Mild reaction • Monitor carefully</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Problems Card -->
+            <div class="health-card" onclick="showSection('problems')">
+                <div class="card-header">
+                    <div class="card-title">
+                        <div class="card-icon" style="background: var(--warning-color);">🏥</div>
+                        Problems
+                    </div>
+                    <div class="card-count">2 active</div>
+                </div>
+                <div class="card-content">
+                    Current health conditions and diagnoses
+                </div>
+                <div class="item-list">
+                    <div class="item">
+                        <div class="item-name">Hypertension</div>
+                        <div class="item-detail">Diagnosed: Jan 2023 • Well controlled</div>
+                    </div>
+                    <div class="item">
+                        <div class="item-name">Type 2 Diabetes</div>
+                        <div class="item-detail">Diagnosed: Mar 2022 • Managed with medication</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Card -->
+            <div class="health-card" onclick="showSection('results')">
+                <div class="card-header">
+                    <div class="card-title">
+                        <div class="card-icon" style="background: var(--secondary-color);">📈</div>
+                        Results
+                    </div>
+                    <div class="card-count">Recent</div>
+                </div>
+                <div class="card-content">
+                    Lab results and test outcomes
+                </div>
+                <div class="item-list">
+                    <div class="item">
+                        <div class="item-name">HbA1c: 6.8%</div>
+                        <div class="item-detail">Nov 15, 2024 • Improved from last test</div>
+                    </div>
+                    <div class="item">
+                        <div class="item-name">Blood Pressure: 125/82</div>
+                        <div class="item-detail">Nov 10, 2024 • Within target range</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Immunizations Card -->
+            <div class="health-card immunization-card" onclick="showSection('immunizations')">
+                <div class="card-header">
+                    <div class="card-title">
+                        <div class="card-icon" style="background: #0ea5e9;">💉</div>
+                        Immunizations
+                    </div>
+                    <div class="card-count">Up to date</div>
+                </div>
+                <div class="card-content">
+                    Vaccination records and immunization history
+                </div>
+                <div class="item-list">
+                    <div class="item">
+                        <div class="item-name">COVID-19 Booster</div>
+                        <div class="item-detail">Oct 15, 2024 • <span class="status-badge status-completed">Completed</span></div>
+                    </div>
+                    <div class="item">
+                        <div class="item-name">Influenza 2024</div>
+                        <div class="item-detail">Sep 20, 2024 • <span class="status-badge status-completed">Completed</span></div>
+                    </div>
+                </div>
+                <div class="source-info">
+                    <span>🏛️</span>
+                    <span>Data from National Immunization Registry</span>
+                </div>
+            </div>
+
+            <!-- Health Notes Card -->
+            <div class="health-card" onclick="showSection('notes')">
+                <div class="card-header">
+                    <div class="card-title">
+                        <div class="card-icon" style="background: var(--accent-color);">📝</div>
+                        My Health Notes
+                    </div>
+                    <div class="card-count">3 notes</div>
+                </div>
+                <div class="card-content">
+                    Personal health observations and reminders
+                </div>
+                <div class="item-list">
+                    <div class="item">
+                        <div class="item-name">Exercise Goal</div>
+                        <div class="item-detail">Walk 30 min daily • Added: Nov 1</div>
+                    </div>
+                    <div class="item">
+                        <div class="item-name">Sleep Tracking</div>
+                        <div class="item-detail">Improved sleep quality this week</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+        <div class="nav-content">
+            <a href="#" class="nav-item active">
+                <div class="nav-icon">🏠</div>
+                <div class="nav-label">Home</div>
+            </a>
+            <a href="#" class="nav-item">
+                <div class="nav-icon">📊</div>
+                <div class="nav-label">Activity</div>
+            </a>
+            <a href="#" class="nav-item">
+                <div class="nav-icon">📁</div>
+                <div class="nav-label">Records</div>
+            </a>
+            <a href="#" class="nav-item">
+                <div class="nav-icon">👥</div>
+                <div class="nav-label">Care Team</div>
+            </a>
+        </div>
+    </nav>
+
+    <script src="script.js"></script>
+</body>
+</html>
